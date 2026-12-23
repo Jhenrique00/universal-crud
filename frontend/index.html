@@ -1,0 +1,39 @@
+<!doctype html>
+<html lang="pt-BR" class="dark">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <meta name="theme-color" content="#09090b" />
+    <title>Universal CRUD</title>
+    <script>
+      (function () {
+        try {
+          var savedTheme = window.localStorage.getItem("ucrud_theme");
+          var theme = savedTheme === "light" ? "light" : "dark";
+          var root = document.documentElement;
+          if (theme === "dark") {
+            root.classList.add("dark");
+          } else {
+            root.classList.remove("dark");
+          }
+          root.style.colorScheme = theme;
+          var meta = document.querySelector('meta[name="theme-color"]');
+          if (meta) {
+            meta.setAttribute(
+              "content",
+              theme === "dark" ? "#09090b" : "#f8f9fb"
+            );
+          }
+          var savedLang = window.localStorage.getItem("ucrud_language");
+          if (savedLang === "en" || savedLang === "pt-BR") {
+            root.lang = savedLang;
+          }
+        } catch (e) {}
+      })();
+    </script>
+  </head>
+  <body>
+    <div id="root"></div>
+    <script type="module" src="/src/main.tsx"></script>
+  </body>
+</html>
