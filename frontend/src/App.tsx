@@ -30,6 +30,7 @@ import {
 import { usePreferences } from "@/contexts/PreferencesContext";
 import { AccountView, type UserProfile } from "@/components/AccountView";
 import { AuditView } from "@/components/AuditView";
+import { DashboardView } from "@/components/DashboardView";
 import { DataTable } from "@/components/DataTable";
 import { DeleteDialog } from "@/components/DeleteDialog";
 import { FormDialog } from "@/components/FormDialog";
@@ -91,7 +92,7 @@ export default function App() {
     readStorage<WorkspaceSettings>(SETTINGS_KEY, DEFAULT_SETTINGS)
   );
 
-  const [activeView, setActiveView] = useState<AppActiveView>("module");
+  const [activeView, setActiveView] = useState<AppActiveView>("dashboard");
   const [modules, setModules] = useState<ModuleDefinition[]>([]);
   const [activeModuleId, setActiveModuleId] = useState<string | null>(null);
   const [recordCounts, setRecordCounts] = useState<Record<string, number>>({});
@@ -167,7 +168,7 @@ export default function App() {
     } catch {
       // ignore storage errors
     }
-    setActiveView("module");
+    setActiveView("dashboard");
   };
 
   const handleLogout = () => {
@@ -456,17 +457,19 @@ VITE_SUPABASE_ANON_KEY=sua-chave-anon`}
   };
 
   const headerTitle =
-    activeView === "guide"
-      ? t.header.guideTitle
-      : activeView === "audit"
-        ? t.header.auditTitle
-        : activeView === "settings"
-          ? t.header.settingsTitle
-          : activeView === "account"
-            ? t.header.accountTitle
-            : activeModule
-              ? activeModule.name
-              : t.sidebar.brand;
+    activeView === "dashboard"
+      ? t.header.dashboardTitle
+      : activeView === "guide"
+        ? t.header.guideTitle
+        : activeView === "audit"
+          ? t.header.auditTitle
+          : activeView === "settings"
+            ? t.header.settingsTitle
+            : activeView === "account"
+              ? t.header.accountTitle
+              : activeModule
+                ? activeModule.name
+                : t.sidebar.brand;
 
   return (
     <div className="flex min-h-screen bg-[#f8f9fb] text-zinc-900 transition-colors duration-150 dark:bg-[#09090b] dark:text-zinc-100">
@@ -597,7 +600,15 @@ VITE_SUPABASE_ANON_KEY=sua-chave-anon`}
             </div>
           )}
 
-          {activeView === "guide" ? (
+          {activeView === "dashboard" ? (
+            <div key="view-dashboard" className="animate-view-enter">
+              <DashboardView
+                modules={modules}
+                recordCounts={recordCounts}
+                loadingModules={modulesLoading}
+              />
+            </div>
+          ) : activeView === "guide" ? (
             <div key="view-guide" className="animate-view-enter">
               <GuideView onOpenNewModule={() => setNewModuleOpen(true)} />
             </div>

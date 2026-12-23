@@ -4,6 +4,7 @@ import {
   ClipboardList,
   Database,
   History,
+  LayoutDashboard,
   Lock,
   LogOut,
   Moon,
@@ -23,6 +24,7 @@ import { cn } from "@/lib/utils";
 import { Button } from "@/components/ui/button";
 
 export type AppActiveView =
+  | "dashboard"
   | "module"
   | "guide"
   | "audit"
@@ -311,6 +313,37 @@ export function Sidebar({
 
         {/* Navigation Groups */}
         <div className="flex-1 space-y-5 overflow-y-auto px-2.5 py-4">
+          <div className="-mb-1">
+            <button
+              type="button"
+              onClick={() => handleSelectSystemView("dashboard")}
+              aria-current={activeView === "dashboard" ? "page" : undefined}
+              title={collapsed ? t.sidebar.dashboard : undefined}
+              className={cn(
+                "group/sys relative flex h-8 w-full items-center gap-2.5 rounded-md border px-2.5 text-left text-[13px] font-medium transition-all duration-200 ease-out active:scale-[0.98] focus-visible:outline-none focus-visible:ring-1 focus-visible:ring-zinc-400/70",
+                collapsed && "md:justify-center md:px-0",
+                activeView === "dashboard" ? ACTIVE_ITEM_CLS : INACTIVE_ITEM_CLS
+              )}
+            >
+              {activeView === "dashboard" && (
+                <span aria-hidden="true" className={ACTIVE_BAR_CLS} />
+              )}
+              <LayoutDashboard
+                className={cn(
+                  "h-4 w-4 shrink-0 transition-colors",
+                  activeView === "dashboard"
+                    ? "text-zinc-900 dark:text-white"
+                    : "text-zinc-400 group-hover/sys:text-zinc-700 dark:text-zinc-500 dark:group-hover/sys:text-zinc-300"
+                )}
+                strokeWidth={1.75}
+                aria-hidden="true"
+              />
+              <span className={cn("truncate", collapsed && "md:hidden")}>
+                {t.sidebar.dashboard}
+              </span>
+            </button>
+          </div>
+
           <section aria-labelledby="sidebar-core-heading">
             <h2
               id="sidebar-core-heading"
@@ -406,7 +439,7 @@ export function Sidebar({
           <section aria-labelledby="sidebar-dynamic-heading">
             <div
               className={cn(
-                "mb-1.5 flex items-center justify-between px-2.5",
+                "mb-1.5 flex items-center px-2.5",
                 collapsed && "md:justify-center md:px-0"
               )}
             >
@@ -419,18 +452,6 @@ export function Sidebar({
               >
                 {t.sidebar.dynamicHeading}
               </h2>
-              <button
-                type="button"
-                onClick={() => {
-                  onCloseMobile();
-                  onOpenNewModule();
-                }}
-                aria-label={t.sidebar.createNewModuleAria}
-                title={t.sidebar.newModule}
-                className="inline-flex h-5 w-5 items-center justify-center rounded text-zinc-400 transition-colors hover:bg-zinc-100 hover:text-zinc-900 focus-visible:outline-none focus-visible:ring-1 focus-visible:ring-zinc-400 dark:text-zinc-500 dark:hover:bg-white/[0.06] dark:hover:text-zinc-200"
-              >
-                <Plus className="h-3.5 w-3.5" strokeWidth={1.75} />
-              </button>
             </div>
 
             {dynamicModules.length === 0 ? (
@@ -536,13 +557,17 @@ export function Sidebar({
                 onCloseMobile();
                 onOpenNewModule();
               }}
+              aria-label={t.sidebar.newModule}
+              title={collapsed ? t.sidebar.newModule : undefined}
               className={cn(
                 "mt-2 flex h-8 w-full items-center justify-center gap-1.5 rounded-md border border-dashed border-zinc-300 text-xs font-medium text-zinc-500 transition-all duration-200 hover:border-zinc-400 hover:bg-zinc-50 hover:text-zinc-900 active:scale-[0.98] dark:border-white/[0.1] dark:text-zinc-400 dark:hover:border-white/[0.2] dark:hover:bg-white/[0.03] dark:hover:text-zinc-200",
-                collapsed && "md:hidden"
+                collapsed && "md:px-0"
               )}
             >
-              <Plus className="h-3.5 w-3.5" strokeWidth={1.75} aria-hidden="true" />
-              {t.sidebar.newModule}
+              <Plus className="h-3.5 w-3.5 shrink-0" strokeWidth={1.75} aria-hidden="true" />
+              <span className={cn("truncate", collapsed && "md:hidden")}>
+                {t.sidebar.newModule}
+              </span>
             </button>
           </section>
         </div>

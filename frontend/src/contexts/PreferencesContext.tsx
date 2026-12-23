@@ -38,6 +38,7 @@ export interface Translations {
   sidebar: {
     navLabel: string;
     brand: string;
+    dashboard: string;
     expand: string;
     collapse: string;
     closeMenu: string;
@@ -67,6 +68,7 @@ export interface Translations {
   };
   header: {
     openMenuAria: string;
+    dashboardTitle: string;
     guideTitle: string;
     auditTitle: string;
     settingsTitle: string;
@@ -76,6 +78,47 @@ export interface Translations {
     recordCount: (count: number) => string;
     newRecord: string;
     newShort: string;
+  };
+  dashboard: {
+    subtitle: string;
+    addWidget: string;
+    restoreDefault: string;
+    addWidgetTitle: string;
+    editWidgetTitle: string;
+    modalDescription: string;
+    fieldTitle: string;
+    fieldTitlePlaceholder: string;
+    fieldModule: string;
+    fieldType: string;
+    fieldGroupBy: string;
+    noGroupFields: string;
+    types: {
+      number: string;
+      bar: string;
+      donut: string;
+    };
+    defaultTitles: {
+      totalClientes: string;
+      totalPedidos: string;
+      resumoClientes: string;
+      resumoPedidos: string;
+    };
+    activeRecords: string;
+    total: string;
+    emptyRecords: string;
+    moduleMissing: string;
+    emptyWidgetsTitle: string;
+    emptyWidgetsDescription: string;
+    uncategorized: string;
+    others: string;
+    groupedBy: (label: string) => string;
+    validationTitleRequired: string;
+    validationModuleRequired: string;
+    validationGroupRequired: string;
+    createWidget: string;
+    saveWidget: string;
+    editWidgetAria: (title: string) => string;
+    deleteWidgetAria: (title: string) => string;
   };
   table: {
     searchPlaceholder: (moduleName: string) => string;
@@ -267,6 +310,7 @@ const ptBR: Translations = {
   sidebar: {
     navLabel: "Navegação de módulos",
     brand: "Universal CRUD",
+    dashboard: "Dashboard",
     expand: "Expandir barra lateral",
     collapse: "Recolher barra lateral",
     closeMenu: "Fechar menu",
@@ -278,7 +322,7 @@ const ptBR: Translations = {
     coreProtectedTitle: "Módulo do núcleo fixo (não pode ser excluído)",
     coreProtectedSr: "Núcleo fixo protegido",
     dynamicHeading: "Módulos dinâmicos",
-    dynamicEmpty: "Clique em + para criar um módulo.",
+    dynamicEmpty: "Nenhum módulo criado",
     dynamicNoResults: "Nenhum módulo encontrado.",
     noResults: "Nenhum resultado.",
     newModule: "Novo Módulo",
@@ -296,6 +340,7 @@ const ptBR: Translations = {
   },
   header: {
     openMenuAria: "Abrir menu de módulos",
+    dashboardTitle: "Dashboard",
     guideTitle: "Guia",
     auditTitle: "Auditoria",
     settingsTitle: "Configurações",
@@ -306,6 +351,48 @@ const ptBR: Translations = {
       `${count} ${count === 1 ? "registro" : "registros"}`,
     newRecord: "Novo registro",
     newShort: "Novo",
+  },
+  dashboard: {
+    subtitle: "Visão geral personalizável dos registros ativos.",
+    addWidget: "Adicionar widget",
+    restoreDefault: "Restaurar padrão",
+    addWidgetTitle: "Novo widget",
+    editWidgetTitle: "Editar widget",
+    modalDescription: "Escolha o módulo e como deseja visualizar os dados.",
+    fieldTitle: "Título do resumo",
+    fieldTitlePlaceholder: "Ex.: Clientes por status",
+    fieldModule: "Módulo",
+    fieldType: "Tipo visual",
+    fieldGroupBy: "Campo de agrupamento",
+    noGroupFields: "Este módulo não possui campos para agrupamento.",
+    types: {
+      number: "Card numérico",
+      bar: "Gráfico de barras",
+      donut: "Gráfico de rosca",
+    },
+    defaultTitles: {
+      totalClientes: "Total de Clientes",
+      totalPedidos: "Total de Pedidos",
+      resumoClientes: "Resumo de Clientes",
+      resumoPedidos: "Resumo de Pedidos",
+    },
+    activeRecords: "registros ativos",
+    total: "Total",
+    emptyRecords: "Sem registros neste módulo ainda.",
+    moduleMissing: "Módulo removido ou indisponível.",
+    emptyWidgetsTitle: "Nenhum widget configurado",
+    emptyWidgetsDescription:
+      "Adicione um widget acima ou restaure os indicadores padrão.",
+    uncategorized: "Não informado",
+    others: "Outros",
+    groupedBy: (label) => `Agrupado por ${label}`,
+    validationTitleRequired: "Informe o título do widget.",
+    validationModuleRequired: "Selecione um módulo.",
+    validationGroupRequired: "Selecione um campo para agrupar.",
+    createWidget: "Adicionar widget",
+    saveWidget: "Salvar alterações",
+    editWidgetAria: (title) => `Editar widget ${title}`,
+    deleteWidgetAria: (title) => `Excluir widget ${title}`,
   },
   table: {
     searchPlaceholder: (moduleName) => `Buscar em ${moduleName.toLowerCase()}...`,
@@ -520,6 +607,7 @@ const en: Translations = {
   sidebar: {
     navLabel: "Module navigation",
     brand: "Universal CRUD",
+    dashboard: "Dashboard",
     expand: "Expand sidebar",
     collapse: "Collapse sidebar",
     closeMenu: "Close menu",
@@ -531,7 +619,7 @@ const en: Translations = {
     coreProtectedTitle: "Core module (protected against deletion)",
     coreProtectedSr: "Protected core module",
     dynamicHeading: "Dynamic modules",
-    dynamicEmpty: "Click + to create a module.",
+    dynamicEmpty: "No modules yet",
     dynamicNoResults: "No matching modules.",
     noResults: "No results.",
     newModule: "New Module",
@@ -549,6 +637,7 @@ const en: Translations = {
   },
   header: {
     openMenuAria: "Open module menu",
+    dashboardTitle: "Dashboard",
     guideTitle: "Guide",
     auditTitle: "Audit Log",
     settingsTitle: "Settings",
@@ -558,6 +647,48 @@ const en: Translations = {
     recordCount: (count) => `${count} ${count === 1 ? "record" : "records"}`,
     newRecord: "New record",
     newShort: "New",
+  },
+  dashboard: {
+    subtitle: "Customizable overview of active records.",
+    addWidget: "Add widget",
+    restoreDefault: "Restore defaults",
+    addWidgetTitle: "New widget",
+    editWidgetTitle: "Edit widget",
+    modalDescription: "Choose a module and how to display its data.",
+    fieldTitle: "Summary title",
+    fieldTitlePlaceholder: "e.g., Clients by status",
+    fieldModule: "Module",
+    fieldType: "Visual type",
+    fieldGroupBy: "Group by field",
+    noGroupFields: "This module has no fields available for grouping.",
+    types: {
+      number: "Numeric card",
+      bar: "Bar chart",
+      donut: "Donut chart",
+    },
+    defaultTitles: {
+      totalClientes: "Total Clients",
+      totalPedidos: "Total Orders",
+      resumoClientes: "Clients Overview",
+      resumoPedidos: "Orders Overview",
+    },
+    activeRecords: "active records",
+    total: "Total",
+    emptyRecords: "No records in this module yet.",
+    moduleMissing: "Module removed or unavailable.",
+    emptyWidgetsTitle: "No widgets configured",
+    emptyWidgetsDescription:
+      "Add a widget above or restore the default indicators.",
+    uncategorized: "Unspecified",
+    others: "Others",
+    groupedBy: (label) => `Grouped by ${label}`,
+    validationTitleRequired: "Enter a widget title.",
+    validationModuleRequired: "Select a module.",
+    validationGroupRequired: "Select a grouping field.",
+    createWidget: "Add widget",
+    saveWidget: "Save changes",
+    editWidgetAria: (title) => `Edit widget ${title}`,
+    deleteWidgetAria: (title) => `Delete widget ${title}`,
   },
   table: {
     searchPlaceholder: (moduleName) => `Search in ${moduleName.toLowerCase()}...`,
